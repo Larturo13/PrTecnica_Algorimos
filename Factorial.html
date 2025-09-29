@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Calculadora Factorial</h1>
+    <input type="number" id="numero" placeholder="Ingrese un número">
+    <button onclick="factorial()">Calcular Factorial</button>
+    <p id="resultado"></p>
+
+
+    <script>
+        function factorial(){
+            let numero = parseInt(document.getElementById("numero").value);
+            let factorial = 1;
+            let secuencia = "";
+
+            for (let i = numero; i > 0; i--) {
+                factorial *= i;
+                secuencia += i;
+                if (i != 1) secuencia += ".";
+            }
+
+            document.getElementById("resultado").innerText = `${numero}! = ${secuencia} = ${factorial}`;
+        }
+    </script>
+</body>
+</html>

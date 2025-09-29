@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body class="mx-auto p-2 " style="max-width: 800px;">
+    <h1>Calculadora Amortización</h1>
+    <div class="row g-2 mb-3">
+        <div class="col">
+            <input class="form-control" type="number" id="monto" placeholder="Monto del préstamo">
+        </div>
+        <div class="col">
+            <input class="form-control" type="number" id="interes" placeholder="Tasa de interés mensual">
+        </div>
+        <div class="col">
+            <input class="form-control" type="number" id="plazo" placeholder="Plazo en meses">
+        </div>
+        <div class="col-auto">
+            <button class="btn btn-primary w-100" onclick="amortizacion()">Calcular Amortización</button>
+        </div>
+    </div></div>
+    <table id="tablaAmortizacion" class="table">
+        <thead>
+            <tr>
+            <th scope="col">Periodo</th>
+            <th scope="col">Saldo</th>
+            <th scope="col">Interés</th>
+            <th scope="col">Abono</th>
+            <th scope="col">Pago</th>
+            </tr>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+    <script>
+        function amortizacion(){
+            let monto = parseFloat(document.getElementById("monto").value);
+            let tasa = parseFloat(document.getElementById("interes").value) / 100;
+            let plazo = parseInt(document.getElementById("plazo").value);
+
+            if (isNaN(monto) || isNaN(plazo) || isNaN(tasa)) {
+                alert("Por favor ingrese todos los valores correctamente.");
+                return;
+            }
+
+            let abono = monto / plazo;
+            let saldo = monto;
+            let tbody = document.querySelector("#tablaAmortizacion tbody");
+            tbody.innerHTML = ""; 
+
+            
+            for (let i = 1; i <= plazo; i++) {
+                let interes = saldo * tasa;
+                let pago = abono + interes;
+
+                let fila = `<tr>
+                    <td>${i}</td>
+                    <td>Q ${saldo.toFixed(2)}</td>
+                    <td>Q ${interes.toFixed(2)}</td>
+                    <td>Q ${abono.toFixed(2)}</td>
+                    <td>Q ${pago.toFixed(2)}</td>
+                </tr>`;
+
+                tbody.innerHTML += fila;
+
+                saldo -= abono;
+            }
+
+        }
+    </script>
+</body>
+</html>
